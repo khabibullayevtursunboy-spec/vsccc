@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light" data-font="normal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
+  <meta name="theme-color" content="#6c5ce7">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Oila Budjet">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png">
+  <title>Oila Budjet — Jamolovlar oilasi</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10m5 10V4m5 16v-7m5 7V7M2 20h20"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></symbol>
+  <symbol id="i-ai" viewBox="0 0 24 24"><path d="M12 2 14.2 8.8 21 11l-6.8 2.2L12 20l-2.2-6.8L3 11l6.8-2.2z"/><path d="M19 17l.8 2.2L22 20l-2.2.8L19 23l-.8-2.2L16 20l2.2-.8z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1-2 2-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21h-3v-.9a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1-2-2 .1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3v-3h.9a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1 2-2 .1.1a1.6 1.6 0 0 0 1.8.3H10a1.6 1.6 0 0 0 1-1.5V3h3v.9a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1 2 2-.1.1a1.6 1.6 0 0 0-.3 1.8V10a1.6 1.6 0 0 0 1.5 1H21v3h-.9a1.6 1.6 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 10-12h-7z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 8-3 8h18s-3-1-3-8M13.7 21a2 2 0 0 1-3.4 0"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></symbol>
+  <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 5v14m-6-6 6 6 6-6"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4zM22 2 11 13"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2zM8 7h8M8 11h8M8 15h5"/></symbol>
+  <symbol id="i-family" viewBox="0 0 24 24"><circle cx="8" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M2 20c0-3.3 2.7-6 6-6s6 2.7 6 6M14 20c0-2.5 1.3-4.5 3-4.5s3 2 3 4.5"/></symbol>
+  <symbol id="i-paw" viewBox="0 0 24 24"><circle cx="6" cy="9" r="2"/><circle cx="10" cy="5.5" r="2"/><circle cx="15" cy="5.5" r="2"/><circle cx="19" cy="9" r="2"/><path d="M12 11c3 0 5 2.5 5 5 0 2-1.5 3-3.5 3-1 0-1-.5-1.5-.5s-.5.5-1.5.5C8 19 6.5 18 6.5 16c0-2.5 2-5 5.5-5z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="15" rx="3"/><path d="M16 12h6M16 12a2 2 0 1 0 0-4h6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M19 5l-3 3M8 16l-3 3"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+</svg>
+
+<div id="login-screen" class="screen active">
+  <div class="login-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="login-inner">
+    <div class="login-logo">
+      <img src="./icon-192.png" alt="Oila Budjet">
+    </div>
+    <h1 class="login-title">OILA BUDJET</h1>
+    <p class="login-sub">Jamolovlar oilasi moliyaviy markazi</p>
+
+    <form id="login-form" class="login-card glass">
+      <label class="field">
+        <span>Login</span>
+        <input id="login-user" type="text" placeholder="Istalgan login" autocomplete="username" required>
+      </label>
+      <label class="field">
+        <span>Parol</span>
+        <input id="login-pass" type="password" placeholder="Istalgan parol" autocomplete="current-password" required>
+      </label>
+      <button class="btn btn-primary btn-block" type="submit">
+        <svg class="ico"><use href="#i-chevron"/></svg> Kirish
+      </button>
+      <p class="login-note">Bu shaxsiy ilova — istalgan login va parol bilan kirishingiz mumkin</p>
+    </form>
+
+    <button id="install-btn" class="btn btn-install btn-block" type="button">
+      <svg class="ico"><use href="#i-download"/></svg> Ilovani telefonga yuklab olish
+    </button>
+  </div>
+</div>
+
+<div id="splash-screen" class="screen">
+  <div class="splash-content">
+    <div class="splash-ring"></div>
+    <div id="splash-text" class="splash-text"></div>
+    <div class="splash-dots"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</div>
+
+<div id="app" class="app">
+  <header class="topbar glass">
+    <div class="topbar-left">
+      <div class="avatar">AJ</div>
+      <div>
+        <div class="topbar-title">Oila Budjet</div>
+        <div id="today-date" class="topbar-date"></div>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="theme-quick" class="icon-btn" type="button" aria-label="Rejimni almashtirish">
+        <svg class="ico"><use href="#i-sun"/></svg>
+      </button>
+      <button id="bell-btn" class="icon-btn" type="button" aria-label="Bildirishnomalar">
+        <svg class="ico"><use href="#i-bell"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main class="main">
+    <section id="view-home" class="view active">
+      <div class="bank-card" id="bank-card">
+        <div class="card-glow"></div>
+        <div class="card-shine"></div>
+        <div class="card-top">
+          <div class="card-brand">OILA <span>BUDJET</span></div>
+          <svg class="ico contactless"><use href="#i-wallet"/></svg>
+        </div>
+        <div class="card-chip">
+          <div class="chip-lines"></div>
+        </div>
+        <div class="card-balance-label">HOZIRGI BALANS</div>
+        <div class="card-balance"><span id="home-balance">0</span> <small>UZS</small></div>
+        <div class="card-bottom">
+          <div class="card-holder">
+            <small>CARD HOLDER</small>
+            <strong>Abror Jamolov</strong>
+          </div>
+          <div class="card-exp">
+            <small>SANA</small>
+            <strong>09\31</strong>
+          </div>
+          <div class="card-circles"><i></i><i></i></div>
+        </div>
+        <div class="card-number">4444 2453 3445 3464 2342</div>
+      </div>
+
+      <div class="quick-money">
+        <button id="add-money-btn" class="btn btn-money btn-add" type="button">
+          <svg class="ico"><use href="#i-plus"/></svg> Pul qo'shish
+        </button>
+        <button id="sub-money-btn" class="btn btn-money btn-sub" type="button">
+          <svg class="ico"><use href="#i-minus"/></svg> Pul ayrish
+        </button>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat glass">
+          <span class="stat-ico green"><svg class="ico"><use href="#i-arrow-up"/></svg></span>
+          <div><small>Qo'shilgan</small><strong id="stat-income">0</strong></div>
+        </div>
+        <div class="stat glass">
+          <span class="stat-ico red"><svg class="ico"><use href="#i-arrow-down"/></svg></span>
+          <div><small>Kamaygan</small><strong id="stat-expense">0</strong></div>
+        </div>
+      </div>
+
+      <div class="section-head">
+        <h2>Tezkor amallar</h2>
+      </div>
+      <div class="quick-actions">
+        <button class="action-tile glass" id="mobile-pay-btn" type="button">
+          <span class="tile-ico cyan"><svg class="ico"><use href="#i-phone"/></svg></span>
+          <span>Mobil aloqa</span>
+          <small>Pul o'tkazish</small>
+        </button>
+        <button class="action-tile glass" id="electric-pay-btn" type="button">
+          <span class="tile-ico amber"><svg class="ico"><use href="#i-bolt"/></svg></span>
+          <span>Elektr toki</span>
+          <small>To'lov</small>
+        </button>
+        <button class="action-tile glass" id="credit-btn" type="button">
+          <span class="tile-ico violet"><svg class="ico"><use href="#i-lock"/></svg></span>
+          <span>Kredit olish</span>
+          <small>Bloklangan</small>
+        </button>
+      </div>
+
+      <div class="section-head">
+        <h2>Maqsadlar</h2>
+        <button id="add-goal-btn" class="text-btn" type="button"><svg class="ico"><use href="#i-plus"/></svg> Maqsad qo'yish</button>
+      </div>
+      <div id="goals-list" class="goals-list"></div>
+
+      <div class="section-head">
+        <h2>Tarix</h2>
+      </div>
+      <div class="segmented" id="history-tabs">
+        <button class="seg active" data-history="transfers" type="button">O'tkazmalar tarixi</button>
+        <button class="seg" data-history="movements" type="button">Qimirlishlar tarixi</button>
+      </div>
+      <div id="history-list" class="history-list glass"></div>
+    </section>
+
+    <section id="view-chart" class="view">
+      <div class="page-head">
+        <h1>Diagramma</h1>
+        <p>Oy va yil bo'yicha o'sish hamda pasayish</p>
+      </div>
+      <div class="segmented" id="chart-tabs">
+        <button class="seg active" data-period="month" type="button">Bu oy</button>
+        <button class="seg" data-period="year" type="button">Bu yil</button>
+      </div>
+      <div id="chart-summary" class="stats-row"></div>
+      <div class="panel glass">
+        <div class="panel-head"><h3>Daromad va xarajat</h3><span id="chart-period-label"></span></div>
+        <div id="bar-chart" class="bar-chart"></div>
+        <div class="legend"><span><i class="dot green"></i> Qo'shilgan</span><span><i class="dot red"></i> Kamaygan</span></div>
+      </div>
+      <div class="panel glass">
+        <div class="panel-head"><h3>Xarajat turlari</h3></div>
+        <div class="donut-wrap"><div id="donut-chart"></div><div id="donut-legend" class="donut-legend"></div></div>
+      </div>
+      <button id="ai-chart-btn" class="btn btn-primary btn-block" type="button">
+        <svg class="ico"><use href="#i-spark"/></svg> Groq AI diagrammani tahlil qilsin
+      </button>
+      <div id="chart-ai-box" class="ai-chart-box glass hidden"></div>
+    </section>
+
+    <section id="view-cards" class="view">
+      <div class="page-head">
+        <h1>Kartalar va naqt pul</h1>
+        <p>Oila kartalari va naqt mablag'lar</p>
+      </div>
+      <div class="panel glass total-panel">
+        <small>JAMI KARTALAR + NAQT</small>
+        <strong id="cards-total">0 UZS</strong>
+      </div>
+      <div id="cards-list" class="cards-list"></div>
+      <div class="panel glass">
+        <div class="panel-head"><h3>Yangi karta / naqt pul qo'shish</h3></div>
+        <div class="segmented" id="card-type-tabs">
+          <button class="seg active" data-ctype="card" type="button"><svg class="ico"><use href="#i-card"/></svg> Karta</button>
+          <button class="seg" data-ctype="cash" type="button"><svg class="ico"><use href="#i-wallet"/></svg> Naqt pul</button>
+        </div>
+        <form id="card-form" class="form">
+          <div id="card-fields">
+            <label class="field"><span>Ism Familiya</span><input id="card-holder" type="text" placeholder="Masalan: Abror Jamolov"></label>
+            <label class="field"><span>Karta nomi</span><input id="card-name" type="text" placeholder="Masalan: Asosiy karta"></label>
+          </div>
+          <div id="cash-fields" class="hidden">
+            <div class="hint-box">Hozir qo'lingizdagi naqt pul miqdorini kiriting — u umumiy budjetga qo'shiladi</div>
+          </div>
+          <label class="field"><span id="card-amount-label">Kartadagi pul (UZS)</span><input id="card-amount" type="number" min="0" inputmode="numeric" placeholder="0" required></label>
+          <button class="btn btn-primary btn-block" type="submit"><svg class="ico"><use href="#i-plus"/></svg> Qo'shish</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="view-ai" class="view">
+      <div class="page-head">
+        <h1>Maslahatchi</h1>
+        <p>Groq AI · faqat moliya va budjet bo'yicha</p>
+      </div>
+      <div class="ai-status glass">
+        <span class="status-dot" id="ai-dot"></span>
+        <div><strong id="ai-status-text">Groq AI ulanmagan</strong><small id="ai-context-text">Balans, tarix, diagramma va maqsadlar AI ga yuboriladi</small></div>
+      </div>
+      <div id="chat-messages" class="chat-messages"></div>
+      <div class="quick-prompts">
+        <button class="chip" type="button" data-prompt="Bugungi moliyaviy hisobotni ber">Bugungi hisobot</button>
+        <button class="chip" type="button" data-prompt="Maqsadlarimga qanday erishaman?">Maqsad bo'yicha taklif</button>
+        <button class="chip" type="button" data-prompt="Xarajatlarni qanday qisqartirish mumkin?">Tejash maslahati</button>
+      </div>
+      <form id="chat-form" class="chat-input glass">
+        <input id="chat-input" type="text" placeholder="Budjet haqida so'rang..." autocomplete="off" required>
+        <button class="send-btn" type="submit" aria-label="Yuborish"><svg class="ico"><use href="#i-send"/></svg></button>
+      </form>
+    </section>
+
+    <section id="view-profile" class="view">
+      <div class="page-head">
+        <h1>Profil</h1>
+        <p>Oila boshlig'i va oila a'zolari</p>
+      </div>
+      <div id="profile-main">
+        <div class="head-card glass">
+          <div class="head-avatar">AJ</div>
+          <div class="head-info">
+            <span class="badge">OILA BOSHLIG'I</span>
+            <h2>Jamolov Abror</h2>
+            <p>Oila Budjet egasi</p>
+          </div>
+        </div>
+        <button id="open-family-btn" class="family-link glass" type="button">
+          <span class="tile-ico violet"><svg class="ico"><use href="#i-family"/></svg></span>
+          <span><strong>Mening oilam</strong><small>5 ta a'zo · kategoriyalar</small></span>
+          <svg class="ico chevron"><use href="#i-chevron"/></svg>
+        </button>
+      </div>
+      <div id="profile-family" class="hidden">
+        <button id="back-profile-btn" class="back-btn" type="button"><svg class="ico"><use href="#i-chevron"/></svg> Orqaga</button>
+        <div class="panel glass">
+          <div class="panel-head"><h3>Oila a'zolari</h3><span class="count-pill">5 ta</span></div>
+          <ol class="member-list">
+            <li><span class="member-num">1</span><div><strong>Jamolov Abror</strong><small>Oila boshlig'i</small></div></li>
+            <li><span class="member-num">2</span><div><strong>Yusupova Shaxnoza</strong><small>Oila a'zosi</small></div></li>
+            <li><span class="member-num">3</span><div><strong>Khabibullayev Tursunboy</strong><small>Oila a'zosi</small></div></li>
+            <li><span class="member-num">4</span><div><strong>Habibullayev Shaxzodaxon</strong><small>Oila a'zosi</small></div></li>
+            <li><span class="member-num">5</span><div><strong>Soliyeva Saodat</strong><small class="muted">hozir boshqa uyda</small></div></li>
+          </ol>
+        </div>
+        <div class="panel glass">
+          <div class="panel-head"><h3>Oila a'zolari kategoriyasi</h3></div>
+          <div class="category">
+            <div class="category-title"><span class="tile-ico violet"><svg class="ico"><use href="#i-family"/></svg></span> Ota-ona</div>
+            <ul><li>Jamolov Abror</li><li>Yusupova Shaxnoza</li></ul>
+          </div>
+          <div class="category">
+            <div class="category-title"><span class="tile-ico cyan"><svg class="ico"><use href="#i-user"/></svg></span> Farzandlar</div>
+            <ul><li>Tursunboy Khabibullayev</li><li>Shaxzodaxon Habibullayev</li></ul>
+          </div>
+          <div class="category">
+            <div class="category-title"><span class="tile-ico amber"><svg class="ico"><use href="#i-paw"/></svg></span> Uy hayvonlari</div>
+            <ul><li><strong>Mushukcha</strong> — yoshi 2 da — pasporti yo'q</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="view-settings" class="view">
+      <div class="page-head">
+        <h1>Sozlamalar</h1>
+        <p>Ilova rejimi, shrift va bildirishnomalar</p>
+      </div>
+
+      <div class="panel glass setting-panel">
+        <div class="setting-row">
+          <div class="setting-info"><span class="tile-ico violet"><svg class="ico"><use href="#i-moon"/></svg></span><div><strong>Kunduzgi / Tungi rejim</strong><small>Hozir: <span id="theme-label">Kunduzgi</span></small></div></div>
+          <button id="theme-toggle" class="switch" type="button" role="switch" aria-checked="false"><i></i></button>
+        </div>
+        <div class="theme-choices">
+          <button class="choice active" data-theme-set="light" type="button"><svg class="ico"><use href="#i-sun"/></svg> Kunduzgi</button>
+          <button class="choice" data-theme-set="dark" type="button"><svg class="ico"><use href="#i-moon"/></svg> Tungi</button>
+        </div>
+      </div>
+
+      <div class="panel glass setting-panel">
+        <div class="setting-row">
+          <div class="setting-info"><span class="tile-ico cyan"><svg class="ico"><use href="#i-settings"/></svg></span><div><strong>Shrift o'lchami</strong><small>O'qish qulayligi</small></div></div>
+          <span id="font-label" class="count-pill">Oddiy</span>
+        </div>
+        <input id="font-range" class="range" type="range" min="0" max="3" step="1" value="1">
+        <div class="range-labels"><span>Kichik</span><span>Oddiy</span><span>Katta</span><span>Juda katta</span></div>
+      </div>
+
+      <div class="panel glass setting-panel">
+        <div class="setting-row">
+          <div class="setting-info"><span class="tile-ico amber"><svg class="ico"><use href="#i-bell"/></svg></span><div><strong>Bildirishnomalar</strong><small>Kuniga 2 marta: 09:00 va 20:00</small></div></div>
+          <button id="notif-toggle" class="switch" type="button" role="switch" aria-checked="false"><i></i></button>
+        </div>
+        <p class="hint-box" id="notif-status">Yoqilganda telefon ruxsati so'raladi va Groq AI har kuni ertalab hamda kechqurun budjet hisobotini yuboradi.</p>
+        <button id="test-notif-btn" class="btn btn-soft btn-block" type="button"><svg class="ico"><use href="#i-bell"/></svg> Sinov hisobotini yuborish</button>
+      </div>
+
+      <div class="panel glass setting-panel">
+        <div class="setting-row">
+          <div class="setting-info"><span class="tile-ico green"><svg class="ico"><use href="#i-ai"/></svg></span><div><strong>Groq AI kaliti</strong><small>Faqat qurilmangizda saqlanadi</small></div></div>
+        </div>
+        <label class="field"><span>API Key</span><input id="groq-key" type="password" placeholder="gsk_..." autocomplete="off"></label>
+        <label class="field"><span>Model (kam token uchun tavsiya)</span>
+          <select id="groq-model">
+            <option value="llama-3.1-8b-instant">llama-3.1-8b-instant (tez va tejamkor)</option>
+            <option value="llama-3.3-70b-versatile">llama-3.3-70b-versatile (kuchliroq)</option>
+          </select>
+        </label>
+        <button id="save-key-btn" class="btn btn-primary btn-block" type="button"><svg class="ico"><use href="#i-check"/></svg> Kalitni saqlash</button>
+      </div>
+
+      <button id="settings-install-btn" class="btn btn-soft btn-block" type="button"><svg class="ico"><use href="#i-download"/></svg> Ilovani bosh ekranga qo'shish</button>
+      <button id="reset-btn" class="btn btn-danger btn-block" type="button">Barcha ma'lumotlarni tozalash</button>
+    </section>
+  </main>
+
+  <nav class="bottom-nav glass">
+    <button class="nav-item active" data-tab="home" type="button"><svg class="ico"><use href="#i-home"/></svg><span>Bosh</span></button>
+    <button class="nav-item" data-tab="chart" type="button"><svg class="ico"><use href="#i-chart"/></svg><span>Diagramma</span></button>
+    <button class="nav-item" data-tab="cards" type="button"><svg class="ico"><use href="#i-card"/></svg><span>Kartalar</span></button>
+    <button class="nav-item" data-tab="ai" type="button"><svg class="ico"><use href="#i-ai"/></svg><span>AI</span></button>
+    <button class="nav-item" data-tab="profile" type="button"><svg class="ico"><use href="#i-user"/></svg><span>Profil</span></button>
+    <button class="nav-item" data-tab="settings" type="button"><svg class="ico"><use href="#i-settings"/></svg><span>Sozlamalar</span></button>
+  </nav>
+</div>
+
+<div id="modal-overlay" class="modal-overlay hidden">
+  <div id="modal-card" class="modal glass"></div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="./app.js"></script>
+</body>
+</html>
